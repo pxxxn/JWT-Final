@@ -1,0 +1,171 @@
+/* styles/Menu.css */
+.menu-container {
+  max-width: 600px;
+  margin: 60px auto;
+  padding: 3rem 2rem;
+  background: linear-gradient(145deg, #ffffff, #f8f9fa);
+  border: none;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15),
+              inset 0 1px 3px rgba(255, 255, 255, 0.8);
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 0.8s forwards 0.3s;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.menu-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: linear-gradient(to right, #6ab04c, #27ae60, #1abc9c);
+  animation: rainbow 5s linear infinite;
+}
+
+@keyframes rainbow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+.menu-header h2 {
+  font-size: 2.2rem;
+  margin-bottom: 2.5rem;
+  color: #333;
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(to right, #6ab04c, #27ae60);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+}
+
+.menu-header h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background: linear-gradient(to right, #6ab04c, #27ae60);
+  border-radius: 3px;
+}
+
+.menu-links {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.menu-links button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  color: white;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.menu-links button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255,255,255,0.1);
+  transform: translateX(-100%) skewX(-15deg);
+  transition: transform 0.4s ease;
+}
+
+.menu-links button:hover::before {
+  transform: translateX(100%) skewX(-15deg);
+}
+
+.menu-links button span {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  transition: transform 0.3s ease;
+}
+
+.menu-links button:hover span {
+  transform: scale(1.2) translateY(-5px);
+}
+
+.menu-links button:nth-child(1) {
+  background: linear-gradient(145deg, #3498db, #2980b9);
+}
+
+.menu-links button:nth-child(2) {
+  background: linear-gradient(145deg, #9b59b6, #8e44ad);
+}
+
+.menu-links button:nth-child(3) {
+  background: linear-gradient(145deg, #f39c12, #e67e22);
+}
+
+.menu-links button:nth-child(4) {
+  background: linear-gradient(145deg, #e74c3c, #c0392b);
+  grid-column: span 2;
+  padding: 1.2rem;
+}
+
+.menu-links button:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+/* Efecto de hover específico para cada botón */
+.menu-links button:nth-child(1):hover {
+  background: linear-gradient(145deg, #2980b9, #3498db);
+}
+
+.menu-links button:nth-child(2):hover {
+  background: linear-gradient(145deg, #8e44ad, #9b59b6);
+}
+
+.menu-links button:nth-child(3):hover {
+  background: linear-gradient(145deg, #e67e22, #f39c12);
+}
+
+.menu-links button:nth-child(4):hover {
+  background: linear-gradient(145deg, #c0392b, #e74c3c);
+}
+
+/* Efecto de pulsación */
+.menu-links button:active {
+  transform: translateY(2px) scale(0.98);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .menu-links {
+    grid-template-columns: 1fr;
+  }
+  
+  .menu-links button:nth-child(4) {
+    grid-column: span 1;
+  }
+}
